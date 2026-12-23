@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>fast-agent — Year in Review 2026</title>
+<!-- Google Fonts: render source when the self-hosted fonts/ folder is absent (GitHub Pages) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Figtree:wght@400;500;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Ultra&display=swap">
+<!-- Self-hosted brand fonts (OFL) take precedence when present: deterministic offline printing -->
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* ── Page geometry ─────────────────────────────────────────────────── */
+/* Named pages: full = cover/ending bleed edge-to-edge; flow = every body
+   page gets identical top/bottom margins (no more flush-to-edge breaks). */
+@page { size: 720px 1020px; margin: 0; }
+@page full { margin: 0; }
+@page flow { margin: 54px 0; }
+
+:root {
+  --ivory: #FFF7E8;
+  --ivory-deep: #F4EAD5;
+  --paper: #FFFCF4;
+  --petrol: #082C34;
+  --petrol-2: #11414B;
+  --amber: #FFB52E;
+  --amber-ink: #8A5A00;
+  --orange: #F45125;
+  --teal: #277C80;
+  --muted: rgba(8,44,52,0.74);
+  --faint: rgba(8,44,52,0.55);
+  --line: rgba(8,44,52,0.16);
+  --ivory-muted: rgba(255,247,232,0.78);
+  --ivory-faint: rgba(255,247,232,0.55);
+}
+
+html, body {
+  margin: 0; padding: 0;
+  width: 720px;
+  background: #FFF7E8; /* flow body: trailing area of the last content page must stay ivory */
+  color: var(--petrol);
+  font-family: 'Figtree', system-ui, sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  line-break: strict;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+@media screen {
+  html { display: flex; justify-content: center; background: #FFF7E8; height: auto; }
+  body { margin: 24px auto; box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+}
+
+* { box-sizing: border-box; }
+
+/* ── Cover ─────────────────────────────────────────────────────────── */
+.cover {
+  page: full;
+  position: relative;
+  width: 720px; height: 1020px;
+  background: var(--ivory);
+  overflow: hidden;
+  break-after: page;
+}
+.cover-frame {
+  position: absolute; inset: 22px;
+  border: 2px solid var(--petrol);
+  border-radius: 4px;
+  pointer-events: none;
+}
+.cover-arc {
+  position: absolute; right: 26px; bottom: 30px;
+  width: 140px; height: 140px;
+  border: 20px solid var(--amber);
+  border-radius: 50%;
+  opacity: .45;
+}
+.cover-dotgrid {
+  position: absolute; left: 46px; bottom: 46px;
+  width: 120px; height: 60px;
+  background-image: radial-gradient(var(--line) 1.6px, transparent 1.6px);
+  background-size: 12px 12px;
+}
+.cv-kicker {
+  position: absolute; left: 66px; top: 84px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  font-size: 13px; letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+}
+.cv-hero {
+  position: absolute; left: 64px; top: 122px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-size: 96px; line-height: .95;
+  letter-spacing: -0.035em;
+  color: var(--petrol);
+}
+.cv-tagline {
+  position: absolute; left: 66px; top: 236px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  font-size: 21px; letter-spacing: -0.01em;
+  color: var(--teal);
+}
+.cv-stamp {
+  position: absolute; right: 52px; top: 56px;
+  width: 132px; height: 132px;
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transform: rotate(-8deg);
+  text-align: center;
+  background: var(--ivory);
+}
+.cv-stamp .b { font-family: 'Ultra', 'Fraunces', serif; font-size: 26px; line-height: 1.05; }
+.cv-stamp .s { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; margin-top: 15px; line-height: 1.3; }
+.cv-summary {
+  position: absolute; left: 66px; top: 300px;
+  width: 560px;
+  font-size: 14.5px; line-height: 1.6;
+  color: var(--muted);
+  font-weight: 500;
+}
+.cv-summary strong { color: var(--petrol); font-weight: 800; }
+.term {
+  position: absolute; left: 66px; top: 452px;
+  width: 588px;
+  background: var(--petrol);
+  border-radius: 10px;
+  box-shadow: 0 5px 0 var(--amber);
+  color: var(--ivory);
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+.term-head {
+  padding: 9px 16px;
+  font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--ivory-faint);
+  border-bottom: 1px solid rgba(255,247,232,.16);
+}
+.term-body { padding: 14px 16px 15px; line-height: 1.75; }
+.term-body .p::before { content: '$ '; color: var(--amber); }
+.term-body .cmt { color: var(--ivory-faint); }
+.cv-stats {
+  position: absolute; left: 66px; top: 700px;
+  width: 588px;
+  display: flex; flex-wrap: wrap; gap: 0;
+  border-top: 2px solid var(--petrol);
+  border-bottom: 2px solid var(--petrol);
+}
+.cv-stat {
+  flex: 1 1 25%; min-width: 120px;
+  padding: 16px 10px 14px;
+  text-align: left;
+}
+.cv-stat + .cv-stat { border-left: 1px solid var(--line); }
+.cv-stat .n { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 34px; line-height: 1; letter-spacing: -0.02em; }
+.cv-stat .l { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber-ink); margin-top: 7px; line-height: 1.4; }
+.cv-burst {
+  position: absolute; left: 66px; top: 856px;
+  font-family: 'Ultra', 'Fraunces', serif;
+  font-size: 19px;
+  white-space: nowrap;
+  color: var(--orange);
+  letter-spacing: .01em;
+}
+.cv-burst-sub {
+  position: absolute; left: 66px; top: 892px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 11px;
+  color: var(--faint); letter-spacing: .04em;
+}
+.cv-foot {
+  position: absolute; left: 66px; right: 66px; top: 952px;
+  display: flex; justify-content: space-between;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px;
+  color: var(--faint); letter-spacing: .03em;
+}
+
+/* ── Flowing body ──────────────────────────────────────────────────── */
+/* Vertical rhythm per page comes from @page flow margins, not padding:
+   every fragmented page gets the same 54px top / 54px bottom. */
+.main-content {
+  page: flow;
+  background: var(--ivory);
+  padding: 0 64px;
+}
+
+.chapter-header {
+  break-after: avoid;
+  break-inside: avoid;
+  margin-top: 26px;
+  border-top: 2px solid var(--petrol);
+  padding-top: 14px;
+}
+.chapter-header:first-child { margin-top: 0; }
+.section-tag {
+  font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  font-size: 11px; letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+  margin-bottom: 6px;
+}
+h2 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-size: 27px; line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0 0 12px;
+  color: var(--petrol);
+  break-after: avoid;
+}
+p.body { margin: 0 0 12px; font-size: 14px; color: var(--petrol); }
+p.body b { font-weight: 800; }
+.lede { font-size: 15px; font-weight: 500; color: var(--muted); }
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+.stat {
+  background: var(--paper);
+  border: 2px solid var(--petrol);
+  border-radius: 10px;
+  padding: 15px 16px 12px;
+  break-inside: avoid;
+}
+.stat .num { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 31px; line-height: 1; letter-spacing: -0.02em; }
+.stat .lbl { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--amber-ink); margin-top: 7px; line-height: 1.45; }
+.fineprint {
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 10.5px;
+  color: var(--faint); letter-spacing: .02em;
+  margin: 12px 0 0;
+  line-height: 1.6;
+}
+
+.note-card {
+  background: var(--ivory-deep);
+  border: 2px solid var(--petrol);
+  border-radius: 10px;
+  padding: 15px 18px 13px;
+  break-inside: avoid;
+  margin: 14px 0 6px;
+  font-size: 13.5px;
+}
+.note-card .nc-title {
+  font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
+  color: var(--amber-ink);
+  margin-bottom: 6px;
+}
+
+.tl-item {
+  display: flex; gap: 14px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+.tl-item:last-child { border-bottom: none; }
+.tl-date {
+  flex: 0 0 62px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  font-size: 11px; letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--amber-ink);
+  padding-top: 3px;
+}
+.tl-main { flex: 1 1 auto; min-width: 0; }
+.tl-line1 { line-height: 1.5; }
+.tl-tag {
+  display: inline-block;
+  font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  font-size: 12px;
+  color: var(--petrol);
+  background: var(--ivory-deep);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 1px 8px;
+  margin-right: 9px;
+  vertical-align: 1px;
+}
+.tl-name { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 15.5px; letter-spacing: -0.01em; }
+.tl-desc { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.55; }
+
+.fcard {
+  background: var(--paper);
+  border: 2px solid var(--petrol);
+  border-radius: 10px;
+  padding: 15px 18px 13px;
+  margin-bottom: 12px;
+  break-inside: avoid;
+}
+.fcard h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: .005em;
+  margin: 0 0 8px;
+  color: var(--petrol);
+}
+.fcard h3 .no { font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; color: var(--amber-ink); margin-right: 9px; }
+.fcard p { font-size: 13px; line-height: 1.55; margin: 0 0 8px; color: var(--petrol); }
+.fcard p:last-of-type { margin-bottom: 0; }
+
+.term-mini {
+  background: var(--petrol);
+  color: var(--ivory);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 11px;
+}
+.term-mini .p::before { content: '$ '; color: var(--amber); }
+.term-mini .cmt { color: var(--ivory-faint); }
+.dollar::before { content: '$'; }
+
+.chip-row {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  align-items: flex-start;
+  max-width: 100%;
+  margin: 0 0 9px;
+}
+.chip-cat {
+  flex: 0 0 86px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px;
+  letter-spacing: .07em; text-transform: uppercase;
+  color: var(--amber-ink);
+  padding-top: 5px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 7px; max-width: 100%; flex: 1 1 auto; min-width: 0; }
+.chip {
+  flex: 0 1 auto; min-width: 0;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 11.5px;
+  border: 1.5px solid var(--petrol);
+  border-radius: 999px;
+  padding: 3px 11px 4px;
+  background: var(--paper);
+  overflow-wrap: break-word;
+}
+
+.bench-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 14px 0 4px; max-width: 100%; }
+.bench {
+  flex: 1 1 180px; min-width: 160px;
+  background: var(--petrol);
+  border-radius: 10px;
+  color: var(--ivory);
+  padding: 16px 18px 14px;
+  break-inside: avoid;
+}
+.bench .n { font-family: 'Fraunces', Georgia, serif; font-weight: 900; font-size: 33px; line-height: 1; letter-spacing: -0.02em; }
+.bench .l { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .09em; text-transform: uppercase; color: var(--amber); margin-top: 8px; line-height: 1.5; }
+
+.list-plain { margin: 0 0 12px; padding-left: 0; list-style: none; }
+.list-plain li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  break-inside: avoid;
+}
+.list-plain li::before {
+  content: '';
+  position: absolute; left: 2px; top: 8px;
+  width: 7px; height: 7px;
+  background: var(--amber);
+  border: 1.5px solid var(--petrol);
+  border-radius: 2px;
+}
+.mono-inline { font-family: 'DM Mono', ui-monospace, monospace; font-size: 12.5px; }
+
+/* ── Ending page ───────────────────────────────────────────────────── */
+.ending {
+  page: full;
+  position: relative;
+  width: 720px; height: 1020px;
+  background: var(--petrol);
+  color: var(--ivory);
+  overflow: hidden;
+  break-before: page;
+}
+.end-arc {
+  position: absolute; left: 44px; top: 620px;
+  width: 150px; height: 150px;
+  border: 20px solid var(--amber);
+  border-radius: 50%;
+  opacity: .28;
+}
+.end-frame {
+  position: absolute; inset: 22px;
+  border: 2px solid rgba(255,247,232,.5);
+  border-radius: 4px;
+}
+.end-kicker {
+  position: absolute; left: 66px; top: 108px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
+  font-size: 12px; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--amber);
+}
+.end-title {
+  position: absolute; left: 64px; top: 300px;
+  width: 560px;
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 900;
+  font-size: 52px; line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--ivory);
+}
+.end-bar { position: absolute; left: 66px; top: 462px; width: 130px; height: 6px; background: var(--amber); }
+.end-line {
+  position: absolute; left: 66px; top: 512px;
+  width: 560px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 13px;
+  color: var(--ivory-muted); line-height: 1.7;
+}
+.end-stamp {
+  position: absolute; right: 56px; top: 116px;
+  width: 120px; height: 120px;
+  border: 3px solid var(--orange);
+  border-radius: 50%;
+  color: var(--orange);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  transform: rotate(7deg);
+  text-align: center;
+  background: var(--petrol);
+}
+.end-stamp .b { font-family: 'Ultra', 'Fraunces', serif; font-size: 23px; line-height: 1.05; }
+.end-stamp .s { font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px; letter-spacing: .06em; text-transform: uppercase; margin-top: 15px; line-height: 1.3; color: var(--ivory-muted); }
+.end-links {
+  position: absolute; left: 66px; top: 604px;
+  width: 560px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 12.5px;
+  line-height: 2.1;
+  color: var(--ivory);
+}
+.end-links .lk { color: var(--amber); margin-right: 10px; }
+.end-sources {
+  position: absolute; left: 66px; top: 760px;
+  width: 560px;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 9.5px;
+  line-height: 1.6;
+  color: var(--ivory-faint);
+}
+.end-foot {
+  position: absolute; left: 66px; right: 66px; top: 940px;
+  display: flex; justify-content: space-between;
+  font-family: 'DM Mono', ui-monospace, monospace; font-size: 10px;
+  color: var(--ivory-faint); letter-spacing: .03em;
+}
+</style>
+
+</head>
+<body>
+<!-- ═══════════════ COVER ═══════════════ -->
+<style>
+/* ── sales-doc additions ─────────────────────────────────────────── */
+.bench-table { width:100%; border-collapse:collapse; margin:14px 0 4px; break-inside:avoid; }
+.bench-table th {
+  font-family:'DM Mono', ui-monospace, monospace; font-weight:500;
+  font-size:9.5px; letter-spacing:.08em; text-transform:uppercase;
+  color:var(--amber-ink); text-align:left; padding:7px 10px 5px;
+  border-bottom:2px solid var(--petrol);
+}
+.bench-table td {
+  padding:7px 10px 6px; border-bottom:1px solid var(--line);
+  vertical-align:top; font-size:12.5px; line-height:1.45;
+}
+.bench-table .r { text-align:right; font-family:'DM Mono', ui-monospace, monospace; font-size:12px; white-space:nowrap; }
+.bench-table .b { font-weight:800; color:var(--petrol); }
+.bench-table tr.hl td { background:var(--ivory-deep); }
+.bench-table tr.hl td:first-child { border-left:3px solid var(--amber); }
+.bench-table .tag {
+  display:inline-block; font-family:'DM Mono', ui-monospace, monospace; font-size:9.5px;
+  border:1px solid var(--line); border-radius:4px; padding:0 6px 1px;
+  margin-left:8px; color:var(--amber-ink); background:var(--paper);
+  letter-spacing:.04em; vertical-align:1px;
+}
+.ladder { margin:4px 0 10px; padding-left:0; list-style:none; }
+.ladder li {
+  position:relative; padding:0 0 0 26px; margin-bottom:7px;
+  font-size:13px; break-inside:avoid;
+}
+.ladder li::before {
+  content:'\2192'; position:absolute; left:2px; top:0;
+  font-family:'DM Mono', ui-monospace, monospace; font-weight:500;
+  color:var(--orange); font-size:14px;
+}
+.ladder li b { font-weight:800; }
+.punch { margin:14px 0 4px; }
+.punch .p-head {
+  font-family:'Fraunces', Georgia, serif; font-weight:900; font-size:16.5px;
+  letter-spacing:-0.01em; color:var(--petrol); margin-bottom:3px;
+}
+.punch .p-head .no { font-family:'DM Mono', ui-monospace, monospace; font-weight:500; font-size:11.5px; color:var(--orange); margin-right:8px; }
+.punch p { margin:0; font-size:13.5px; line-height:1.6; }
+</style>
+
+<div class="cover">
+  <div class="cover-frame"></div>
+  <div class="cover-arc"></div>
+  <div class="cover-dotgrid"></div>
+  <div class="cv-kicker">Executive Brief &mdash; Year in Review 2026</div>
+  <div class="cv-hero">fast-agent</div>
+  <div class="cv-tagline">The harness your model deserves</div>
+  <div class="cv-stamp">
+    <div class="b">No.1</div>
+    <div class="s">Top score &middot;<br>Terminal-Bench</div>
+  </div>
+  <p class="cv-summary">
+    Twelve months, sixty-four tagged releases, one message: <strong>the open-source MCP harness now wins benchmarks.</strong>
+    fast-agent opened 2026 at v0.4.22 and closed it at v0.11.0 &mdash; topping the Terminal-Bench 4.0 subset at
+    <strong>89.5%</strong> on an open-weights model, sweeping the full 445-trial Terminal-Bench 2.1 at
+    <strong>82&ndash;85%</strong> on flash models, and publishing every trace, cost and audit it produced.
+  </p>
+  <div class="term">
+    <div class="term-head">try today &mdash; fast-agent in three commands</div>
+    <div class="term-body">
+      <div><span class="p"></span>uv tool install -U fast-agent-mcp</div>
+      <div><span class="p"></span>fast-agent check</div>
+      <div><span class="p"></span>fast-agent -x</div>
+      <div class="cmt"># shell + subagents, MCP, OAuth, PTC and image generation &mdash; in your terminal</div>
+    </div>
+  </div>
+  <div class="cv-stats">
+    <div class="cv-stat"><div class="n">89.5%</div><div class="l">top Terminal-Bench 4.0<br>subset score &middot; $118</div></div>
+    <div class="cv-stat"><div class="n">$18</div><div class="l">cost of a winning<br>TB 4.1 subset run</div></div>
+    <div class="cv-stat"><div class="n">64</div><div class="l">tagged releases<br>in 2026</div></div>
+    <div class="cv-stat"><div class="n">15</div><div class="l">first-party model<br>providers</div></div>
+  </div>
+  <div class="cv-burst">Small models. Big scores. Published traces.</div>
+  <div class="cv-burst-sub">v0.4.22 on Jan 4 &nbsp;/&nbsp; v0.11.0 on Dec 20 &nbsp;/&nbsp; a tagged release every 5.7 days</div>
+  <div class="cv-foot">
+    <span>fast-agent.ai</span>
+    <span>github.com/evalstate/fast-agent</span>
+    <span>Apache-2.0</span>
+  </div>
+</div>
+
+<!-- ═══════════════ FLOWING BODY ═══════════════ -->
+<div class="main-content">
+
+  <!-- 01 ─ The scoreboard -->
+  <div class="chapter-header">
+    <div class="section-tag">01 &mdash; Receipts, not vibes</div>
+    <h2>The scoreboard</h2>
+  </div>
+  <p class="body lede">
+    Most agent frameworks market. fast-agent publishes. Every harness decision is validated on <b>Terminal-Bench</b>
+    and <b>DeepSWE</b>, benchmarked head-to-head against <b>Codex, Claude Code, Grok Build and mini-SWE-agent</b> &mdash;
+    with published ATIF trajectory traces, per-trial costs and atif-scan audits anyone can download and re-inspect.
+    The project&rsquo;s own one-line pitch: <b>&ldquo;Pareto-optimal performance with published traces.&rdquo;</b> Here is what that looks like on paper.
+  </p>
+  <div class="bench-row">
+    <div class="bench"><div class="n">89.47%</div><div class="l">TB 4.0 subset &middot; fast-agent + Kimi K3.1 Pro (open weights) &middot; $117.53</div></div>
+    <div class="bench"><div class="n">$18.32</div><div class="l">TB 4.1 subset &middot; fast-agent + DeepSeek V4.1 Flash &middot; 63.16%</div></div>
+    <div class="bench"><div class="n">$0.00</div><div class="l">API spend &middot; local 30B open-weights run &middot; 40.00% on TB 4.1</div></div>
+  </div>
+  <table class="bench-table">
+    <tr><th>Run &mdash; model &times; harness</th><th class="r">Score</th><th class="r">Cost</th></tr>
+    <tr class="hl"><td><b>Kimi K3.1 Pro (max)</b><span class="tag">open weights</span><br><span class="mono-inline">fast-agent &middot; TB 4.0 subset &middot; top of the bench</span></td><td class="r"><b>89.47%</b></td><td class="r"><b>$117.53</b></td></tr>
+    <tr><td><b>DeepSeek V4.1 Flash 1214 (max)</b><span class="tag">open weights</span><br><span class="mono-inline">fast-agent &middot; TB 4.1 subset</span></td><td class="r"><b>63.16%</b></td><td class="r"><b>$18.32</b></td></tr>
+    <tr><td>Opus 5.5 (max)<br><span class="mono-inline">Claude Code &middot; published row</span></td><td class="r">64.85%</td><td class="r">$4,718.65</td></tr>
+    <tr><td><b>GPT-6.1 Sol (max)</b><br><span class="mono-inline">fast-agent &middot; TB 4.0 subset</span></td><td class="r"><b>64.21%</b></td><td class="r"><b>$95.01</b></td></tr>
+    <tr><td>GPT-6.1 Sol (max)<br><span class="mono-inline">Codex &middot; published row &middot; same model</span></td><td class="r">58.18%</td><td class="r">$634.24</td></tr>
+    <tr><td><b>Muse-Glimmer-1.5-30B (xhigh)</b><span class="tag">local &middot; open weights</span><br><span class="mono-inline">fast-agent + PTC &middot; TB 4.1 subset</span></td><td class="r"><b>40.00%</b></td><td class="r"><b>$0.00</b></td></tr>
+    <tr><td>Grok 4.7 (xhigh)<br><span class="mono-inline">Grok Build &middot; published row</span></td><td class="r">38.79%</td><td class="r">$3,683.29</td></tr>
+  </table>
+  <p class="fineprint">
+    Benchmarks: Terminal-Bench 19-task subsets (95 slots, 5 per task), scored as rewarded attempts over the full
+    denominator; comparator rows quote their published scores from the same views. Every fast-agent trial ships a
+    downloadable ATIF trace, per-trial cost and atif-scan audit &mdash; fast-agent.ai/benchmarks.
+  </p>
+  <div class="punch">
+    <div class="p-head"><span class="no">&#9679;</span>Top of the bench</div>
+    <p>Kimi K3.1 Pro &mdash; an open-weights Moonshot model &mdash; driven by fast-agent cleared <b>89.47%</b> of the TB 4.0 subset
+    for <b>$117.53</b>. The best published vendor-harness row sits at 64.85% for $4,718.65 (Claude Code + Opus 5.5 max):
+    <b>24.6 points clear, 55&times; cheaper per scored point.</b></p>
+  </div>
+  <div class="punch">
+    <div class="p-head"><span class="no">&#9679;</span>Same model, better harness</div>
+    <p>GPT-6.1 Sol through fast-agent: <b>64.21% at $95.01</b>. The same model through Codex: 58.18% at $634.24.
+    <b>Six points up, 6.7&times; cheaper</b> &mdash; the harness is the variable, not the model.</p>
+  </div>
+  <div class="punch">
+    <div class="p-head"><span class="no">&#9679;</span>The $18 run</div>
+    <p>DeepSeek V4.1 Flash 1214 &mdash; an open-weights flash model &mdash; via fast-agent on the TB 4.1 subset:
+    <b>63.16%, inside 2.6 points of Claude Code + Opus 5.5</b>, at 1/258th of that run&rsquo;s cost.
+    <b>$0.29 per scored point vs $71.76.</b></p>
+  </div>
+  <div class="punch">
+    <div class="p-head"><span class="no">&#9679;</span>Full sweep, flash money</div>
+    <p>The six-hour Terminal-Bench 2.1 experiments ran <b>all 89 tasks &times; 5 slots (445 trials)</b>:
+    GLM-5.3-Flash <b>84.49% at $77.53</b>, DeepSeek V4 Flash Vision <b>83.15% at $53.68</b>,
+    GPT-5.6 Luna <b>82.25% at $29.54</b>. Non-standard, badge-flagged &mdash; and still the cheapest published full-sweep scores anywhere.</p>
+  </div>
+  <div class="note-card">
+    <div class="nc-title">Why small models punch up here</div>
+    The result people keep asking about: cheap and local models score like frontier models &mdash; because the harness
+    surface is <b>comprehensive, documented and predictable</b>. Five things do the work:
+    <ul class="list-plain" style="margin:10px 0 2px">
+      <li><b>A visible tool budget.</b> <span class="mono-inline">/tools</span> shows exactly what the model receives &mdash; API, upfront and searchable surfaces. <span class="mono-inline">search_tools()</span> loads schemas on demand (BM25F) instead of dumping a catalog into context.</li>
+      <li><b>PTC keeps context lean.</b> Programmatic tool calling returns only the printed output a model needs, not every intermediate result.</li>
+      <li><b>Model-readable guidance ships with the harness.</b> Skills, agent instructions, tool descriptions and reference docs &mdash; shell runtime budgeting, compaction, sandbox transcripts &mdash; are written as the contract the model operates under.</li>
+      <li><b>Deterministic plumbing.</b> Timeouts, retries, cache warming and session resume mean tokens go to the task, not to fighting the runtime.</li>
+      <li><b>One surface, every provider.</b> Opus, Gemini, Grok, DeepSeek or a local llama.cpp server all see the same documented harness &mdash; so capability transfers down the price curve.</li>
+    </ul>
+  </div>
+
+  <!-- 02 ─ The year in numbers -->
+  <div class="chapter-header">
+    <div class="section-tag">02 &mdash; The engine behind the scores</div>
+    <h2>The year in numbers</h2>
+  </div>
+  <p class="body">
+    Benchmark wins came from shipping velocity. The repository opened the year in the 0.4 series and closed it at
+    0.11.0 &mdash; eight minor version lines, <b>64 tagged releases</b>, one roughly every six days for twelve months.
+    Behind the tags: <b>466 merged pull requests</b> and <b>820 commits</b> on the default branch in 2026, with
+    <b>30 first-time contributors</b> named in release notes between late June and mid-December alone.
+  </p>
+  <div class="stat-grid">
+    <div class="stat"><div class="num">64</div><div class="lbl">tagged GitHub releases, Jan 4 to Dec 20</div></div>
+    <div class="stat"><div class="num">466</div><div class="lbl">pull requests merged in 2026</div></div>
+    <div class="stat"><div class="num">820</div><div class="lbl">commits on the default branch</div></div>
+    <div class="stat"><div class="num">109</div><div class="lbl">contributors all-time</div></div>
+    <div class="stat"><div class="num">4.0k</div><div class="lbl">GitHub stars</div></div>
+    <div class="stat"><div class="num">492</div><div class="lbl">forks</div></div>
+  </div>
+  <div class="note-card">
+    <div class="nc-title">New grounds for the herd</div>
+    The <span class="mono-inline">fast-agent-ai</span> organization added two distribution repositories in 2026:
+    <span class="mono-inline">skills</span> (created January 23), a registry of skills, and
+    <span class="mono-inline">card-packs</span> (created February 22), the registry behind the
+    <span class="mono-inline">/cards</span> package system introduced in v0.5.0. Distribution, not just code &mdash;
+    that is the 2026 pattern.
+  </div>
+
+  <!-- 03 ─ Leading the MCP charge -->
+  <div class="chapter-header">
+    <div class="section-tag">03 &mdash; The protocol</div>
+    <h2>Leading the MCP charge</h2>
+  </div>
+  <p class="body lede">
+    MCP is not a feature of fast-agent. <b>fast-agent is an MCP research platform that happens to ship as an agent harness.</b>
+    It is simultaneously a fully-featured MCP client, an MCP server that exposes agents and AgentCards as tool surfaces,
+    and a test bed where the protocol&rsquo;s newest ideas run in production before the spec is even finalized.
+  </p>
+  <p class="body">
+    The 2026 spec cadence tells the story. Support for the <b>MCP 2026-07-28 specification</b> shipped in August
+    (v0.10.10). <b>Skills over MCP</b> (SEP-2640) landed in June &mdash; the year&rsquo;s first SEP implemented &mdash;
+    with runtime registry support and SHA-256 manifest verification arriving in December. <b>MCP Events</b> (SEP-3415)
+    shipped in November with both poll and push delivery and live subscription management. <b>MCP Tasks</b> (SEP-2663)
+    arrived in December: long-running tool calls continue in the background, survive session resume, and wake the agent
+    when they finish or need input. When a SEP is proposed, fast-agent implements it <b>in the same year it is written</b>.
+  </p>
+  <div class="chip-row">
+    <div class="chip-cat">Client</div>
+    <div class="chips">
+      <span class="chip">tools</span><span class="chip">resources</span><span class="chip">prompts</span>
+      <span class="chip">sampling</span><span class="chip">roots</span><span class="chip">elicitation</span>
+      <span class="chip">OAuth</span><span class="chip">completion</span><span class="chip">progress notifications</span>
+    </div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">Server</div>
+    <div class="chips">
+      <span class="chip">Managed MCP server mode</span><span class="chip">Harness tool adapter</span>
+      <span class="chip">MCP Apps adapter</span><span class="chip">FastMCP-backed</span><span class="chip">host on HF Spaces</span>
+    </div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">2026 SEPs</div>
+    <div class="chips">
+      <span class="chip">Skills over MCP &middot; SEP-2640</span><span class="chip">MCP Tasks &middot; SEP-2663</span>
+      <span class="chip">MCP Events + Push &middot; SEP-3415</span><span class="chip">spec 2026-07-28</span>
+    </div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">Apps &amp; UI</div>
+    <div class="chips">
+      <span class="chip">MCP Apps</span><span class="chip">OpenAI Apps SDK servers</span>
+      <span class="chip">FastMCP Apps UI</span><span class="chip">native discovery (/discover)</span>
+    </div>
+  </div>
+  <p class="body">
+    The proof is public and always on: the project hosts an <b>MCP Events Test Lab</b>, an <b>MCP Tasks Playground</b>,
+    <b>WebCam MCP</b> and a Hugging Face MCP server &mdash; four live servers where poll/push streams, async jobs,
+    OAuth and Skills over MCP demonstrably work. Attach them from a live session in one command.
+  </p>
+  <div class="term-mini">
+    <div><span class="p"></span>/mcp connect https://mcp-tasks.fast-agent.ai/mcp --name tasks</div>
+    <div class="cmt"># async MCP Tasks, streaming into your terminal in seconds</div>
+  </div>
+
+  <!-- 04 ─ Card packs -->
+  <div class="chapter-header">
+    <div class="section-tag">04 &mdash; The package system</div>
+    <h2>Card packs: agents you can ship</h2>
+  </div>
+  <p class="body lede">
+    A skill is a prompt fragment. <b>An AgentCard is a full runtime configuration</b> &mdash; instruction, model and
+    request settings, MCP servers, tool and resource filters, Python function tools, hooks, skills and history
+    behavior, in one Markdown or YAML file. <b>A card pack is the distributable bundle of those agents</b> plus
+    plugins and config &mdash; versioned in Git, installable in one command, and <b>self-modifying at runtime with
+    hot reload</b>, so the terminal stays a live REPL while agents edit their own definitions.
+  </p>
+  <p class="body">
+    An AgentCard can carry the entire agent: instructions, <span class="mono-inline">model:</span> and request
+    parameters, MCP <span class="mono-inline">servers</span> and per-server <span class="mono-inline">tools</span>
+    allowlists, child <span class="mono-inline">agents</span> for orchestration, external history preload
+    (<span class="mono-inline">messages:</span>), function tools, lifecycle hooks, skills and shell access. Cards and
+    Python decorators feed the same registry &mdash; authoring style is the only difference. The workflow types cover
+    the whole orchestration zoo: <span class="mono-inline">agent, chain, parallel, evaluator_optimizer, router,
+    orchestrator, iterative_planner, MAKER</span>.
+  </p>
+  <ul class="list-plain">
+    <li><b>One-command distribution.</b> <span class="mono-inline">fast-agent cards add / update / publish</span> against any registry &mdash; the default is <span class="mono-inline">fast-agent-ai/card-packs</span>, created February 22; custom private registries stay self-contained.</li>
+    <li><b>Manifest schema v2.</b> Packs declare bundled <span class="mono-inline">agent_cards</span> and <span class="mono-inline">files</span>, plus <span class="mono-inline">plugins.required</span> and <span class="mono-inline">recommended</span> dependencies, resolved from the same marketplace.</li>
+    <li><b>Self-modified, hot-reloaded.</b> Agents install skills (<span class="mono-inline">/skills add</span>), edit cards and tune models mid-session; changes hot-reload into the running session &mdash; a REPL for agents, not a config-file ritual.</li>
+    <li><b>Portability both ways.</b> The same card runs from the CLI, the TUI, Python (<span class="mono-inline">fast.load_agents()</span>), as an MCP server, over ACP in your editor, or over A2A as a remote agent.</li>
+  </ul>
+  <div class="note-card">
+    <div class="nc-title">The AgentCard thesis &mdash; from the repo&rsquo;s own concept article</div>
+    In January 2026 the maintainers published <b>&ldquo;AgentCard at the Summit: The Multi-Agent Standardization
+    Revolution&rdquo;</b> (evalstate &amp; iqdoctor &mdash; recovered from repository history). Its ladder:
+    completions &rarr; chat &rarr; tool calls &rarr; MCP &rarr; SKILL.md &rarr; <b>AgentCard</b>. Its line, quoted:
+    <b>&ldquo;If SKILL.md makes expertise portable, AgentCard makes multi-agent systems interoperable.&rdquo;</b>
+    <p style="margin:8px 0 4px">The article&rsquo;s destination: <b>Agent Archive (AAR)</b> &mdash; card metadata, skill folders,
+    workflows and evaluation scripts in one shareable file. &ldquo;The agent-era analog of a Java JAR: a single file
+    that can be shared, versioned, and executed by any compatible runtime.&rdquo; Card packs are that thesis, running today.</p>
+  </div>
+
+  <!-- 05 ─ PTC -->
+  <div class="chapter-header">
+    <div class="section-tag">05 &mdash; Programmatic tool calling</div>
+    <h2>PTC: Code Mode</h2>
+  </div>
+  <p class="body">
+    The biggest single capability of 2026 landed in October (v0.10.49): <b>Programmatic Tool Calling</b>. Instead of
+    emitting one tool call at a time, the model writes a short Python program against a tool called
+    <span class="mono-inline">exec_sandbox</span>, running in <b>Monty</b> &mdash; the pydantic sandbox bundled with
+    fast-agent. Independent calls run concurrently with <span class="mono-inline">asyncio.gather</span>, results are
+    filtered before they ever enter the conversation, and <span class="mono-inline">store()</span> /
+    <span class="mono-inline">load()</span> keep intermediate values alive across turns. No separate Python install;
+    enable <span class="mono-inline">--shell</span> and the same sandbox reaches your local shell.
+  </p>
+  <p class="body">
+    It compounds with tool search: <span class="mono-inline">search_tools()</span> ranks definitions with BM25F so the
+    model looks up what it needs, when it needs it. It also shows up on the scoreboard &mdash; the benchmark runs above
+    marked <span class="mono-inline">ptc</span> are exactly this mode, including the $0 local-30B run. And it is honest:
+    the <span class="mono-inline">/tools</span> view shows precisely what surface the model receives.
+  </p>
+  <div class="term-mini">
+    <div><span class="p"></span>fast-agent --ptc-search --url 'https://huggingface.co/mcp?bouquet=ptc'</div>
+    <div class="cmt"># try Code Mode + tool search against a live MCP server</div>
+  </div>
+
+  <!-- 06 ─ Herds and Herdr -->
+  <div class="chapter-header">
+    <div class="section-tag">06 &mdash; Multi-agent, done right</div>
+    <h2>Herds &amp; Herdr</h2>
+  </div>
+  <p class="body lede">
+    <b>Herdr</b> (herdr-core, <span class="mono-inline">hc</span>) is a terminal multiplexer purpose-built for agents:
+    persistent, named, scriptable terminals that fast-agent drives like coworkers. fast-agent is the recommended client,
+    and the pairing turns one terminal into a live multi-agent operations room.
+  </p>
+  <p class="body">
+    August&rsquo;s v0.10.10 &mdash; named <b>&ldquo;The Herd&rdquo;</b> for a reason &mdash; brought comprehensive
+    Herdr integration: workers run in real terminals you can inspect, steer or <b>take over at any time</b> (human-in-the-loop
+    by design), with working/idle/blocked status reported over OSC 7501, resumable state across restarts, and
+    <b>cache warming</b> that holds provider prompt caches hot while workers churn &mdash; without mutating conversation
+    history. December&rsquo;s v0.11.0 (<b>&ldquo;Live Herds&rdquo;</b>) removed the last friction: any session with shell
+    access starts workers, applies role templates and collects replies with no plugin, and Herdr delegation gained
+    local shell access for real machine work.
+  </p>
+  <ul class="list-plain">
+    <li><b>Mention a worker mid-sentence.</b> Type <span class="mono-inline">^h:</span> to filter live terminals by address, agent, space or folder; Tab inserts <span class="mono-inline">Ask t27</span> &mdash; even <span class="mono-inline">laptop/t27</span> on a remote machine.</li>
+    <li><b>Peek, then commit.</b> <span class="mono-inline">Ctrl+P</span> peeks at a worker over your tab; <span class="mono-inline">Ctrl+G</span> jumps to its pane. Workers are transparent by default.</li>
+    <li><b>Delegate models per task.</b> <span class="mono-inline">^delegate:</span> completes to a full model spec &mdash; put Sol on the hard task, a flash model on the easy one, from one prompt.</li>
+    <li><b>Remote machines, same surface.</b> Herdr machines register with <span class="mono-inline">hc machine ls</span>; fast-agent addresses them exactly like local terminals.</li>
+  </ul>
+
+  <!-- 07 ─ The terminal -->
+  <div class="chapter-header">
+    <div class="section-tag">07 &mdash; Minimalist by design</div>
+    <h2>The terminal</h2>
+  </div>
+  <p class="body">
+    Zero config, zero chrome, one command: <span class="mono-inline">fast-agent go</span> opens the <b>Live workbench</b>
+    &mdash; December&rsquo;s v0.11.0 made the fullscreen terminal-native experience the default. Press <b>F3</b> to cycle
+    view modes (Clean &rarr; Compact &rarr; Standard &rarr; Detailed), <b>F4</b> for the inspector with timing, token
+    usage, costs and MCP activity, <b>Ctrl+O</b> to flip to your terminal&rsquo;s native scrollback at any moment.
+  </p>
+  <p class="body">
+    It is built for real terminals, not emulated ones: OSC 133 prompt marks, OSC 7501 lifecycle status, DEC Mode 2026
+    synchronized output and OSC 7577 program resume, with <span class="mono-inline">fast-agent check terminal</span>
+    probing what your terminal supports. The composer is a power tool in itself: <span class="mono-inline">^m:</span>
+    inserts an exact model mid-prompt, <span class="mono-inline">^h:</span> references a Herdr worker, and the model
+    picker (F2 details, F3 tuning, F6 effort) works without leaving the chat. The classic interface stays available via
+    <span class="mono-inline">--tui</span> through the 0.11.x series.
+  </p>
+  <div class="term-mini">
+    <div><span class="p"></span>fast-agent go --live-mode scrollback</div>
+    <div class="cmt"># native terminal history from the very first turn</div>
+  </div>
+
+  <!-- 08 ─ Editors and protocols -->
+  <div class="chapter-header">
+    <div class="section-tag">08 &mdash; Any editor, any agent</div>
+    <h2>ACP &amp; A2A</h2>
+  </div>
+  <p class="body lede">
+    fast-agent speaks the two interop protocols of 2026 natively: <b>ACP</b> to live inside your editor, and
+    <b>A2A</b> to live inside someone else&rsquo;s stack.
+  </p>
+  <p class="body">
+    <b>Agent Client Protocol.</b> Comprehensive support for Zed Industries&rsquo; ACP &mdash; every defined Agent appears
+    as a <b>Mode</b>; the Iterative Planner reports <b>Agent Plan</b> progress; tool and workflow progress, streaming
+    cancellation, multimodal images, sessions and slash commands all work. That is why fast-agent already runs inside
+    <b>Zed, JetBrains and Neovim</b> &mdash; any ACP-compatible editor becomes a fast-agent front end, with client-supplied
+    MCP servers attached automatically. Quick start needs no install: one command plus an API key.
+  </p>
+  <p class="body">
+    <b>Agent-to-Agent (A2A) 1.0.</b> fast-agent is both A2A client and A2A server:
+    <span class="mono-inline">fast-agent serve a2a</span> exposes any AgentCard at
+    <span class="mono-inline">/.well-known/agent-card.json</span> with JSON-RPC and HTTP+JSON bindings, streaming task
+    updates bridged to artifact events, multi-turn contexts, and <b>INPUT_REQUIRED continuation</b> &mdash; the PAUSE
+    stop-reason maps cleanly, so a remote agent can stop and ask a human mid-task. Host one on Hugging Face Spaces.
+  </p>
+  <div class="term-mini">
+    <div><span class="p"></span>fast-agent serve a2a --transport a2a</div>
+    <div class="cmt"># your AgentCard, discoverable and callable from any A2A client</div>
+  </div>
+
+  <!-- 09 ─ Models -->
+  <div class="chapter-header">
+    <div class="section-tag">09 &mdash; Every front door, local first</div>
+    <h2>The model catalog</h2>
+  </div>
+  <p class="body">
+    <b>Fifteen first-party providers</b> &mdash; OpenAI, Anthropic, Google, Vertex AI, Azure, Bedrock, xAI, DeepSeek,
+    Z.ai, Moonshot, Hugging Face, GitHub Copilot, Meta AI, Tencent and llama.cpp &mdash; plus vLLM, joined 2026-style:
+    DeepSeek, Z.ai and Moonshot went native in August; the GitHub Copilot provider (native GitHub auth, Responses over
+    websockets) in September; Vertex AI with Application Default Credentials in December. Local models got their own arc:
+    llama.cpp discovery in March matured into November&rsquo;s <b>&ldquo;Llama First&rdquo;</b> integration &mdash;
+    <span class="mono-inline">fast-agent local</span>, ModelDatabase matching, multimodal support and vLLM discovery &mdash;
+    and December&rsquo;s <b>My Models</b> panel finds running llama.cpp and vLLM servers, tries a model for one session or
+    saves it by name. Model overlays and presets keep reusable aliases outside the built-in catalog.
+  </p>
+  <div class="chip-row">
+    <div class="chip-cat">OpenAI</div>
+    <div class="chips">
+      <span class="chip">GPT-5.6 Sol / Terra / Luna</span><span class="chip">GPT-6 Astra / Luna / Sol</span>
+      <span class="chip">GPT-6.1 Sol</span><span class="chip">GPT-6.2-Sol Ultrafast</span>
+    </div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">Anthropic</div>
+    <div class="chips"><span class="chip">Claude Fable 5.1 / 5.2</span><span class="chip">Opus 5.5</span><span class="chip">Sonnet 5.5</span></div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">Google</div>
+    <div class="chips"><span class="chip">Gemini 3.7 / 3.8 Flash</span><span class="chip">Gemini 4 Hydrogen / Neon</span><span class="chip">via Vertex AI</span></div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">xAI</div>
+    <div class="chips"><span class="chip">Grok 4.5 / 4.6 / 4.7</span><span class="chip">Grok Imagine</span></div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">Open weights</div>
+    <div class="chips">
+      <span class="chip">GLM-5.3 / Flash</span><span class="chip">Kimi K3.1 / K3.1 Pro</span>
+      <span class="chip">DeepSeek V4 / V4.1 Flash</span><span class="chip">Qwen3.8 / Qwen4-35B-A3B</span>
+      <span class="chip">Muse Spark / Glimmer-1.5-30B</span><span class="chip">MiniMax 2.7</span><span class="chip">Tencent HY-4-Flash</span>
+    </div>
+  </div>
+  <div class="chip-row">
+    <div class="chip-cat">Also aboard</div>
+    <div class="chips">
+      <span class="chip">Amazon Ergo (Bedrock)</span><span class="chip">Copilot: Astra 6.3 + web search</span>
+      <span class="chip">vLLM / llama.cpp local</span><span class="chip">Nano Banana 3</span><span class="chip">/image-gen</span>
+    </div>
+  </div>
+  <p class="body" style="margin-top:12px">
+    And the harness learned to draw: image generation joined the toolset in November (v0.10.70) with
+    <span class="mono-inline">generate_image</span> and <span class="mono-inline">edit_image</span> across OpenAI/Codex,
+    xAI and Google, selectable with <span class="mono-inline">--image-gen</span>; December added the
+    <span class="mono-inline">/image-gen</span> command, and results render inline via Kitty, Sixel or halfcell graphics.
+  </p>
+
+  <!-- 10 ─ The release story -->
+  <div class="chapter-header">
+    <div class="section-tag">10 &mdash; Twelve months, sixty-four releases</div>
+    <h2>The release story</h2>
+  </div>
+  <p class="body">
+    Sixty-four tagged releases landed in 2026; a shortlist tells the story. Full notes live at
+    github.com/evalstate/fast-agent/releases.
+  </p>
+  <div class="tl-item">
+    <div class="tl-date">Jan 04</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.4.22</span><span class="tl-name">The year opens</span></div>
+      <div class="tl-desc">The 0.4 series starts 2026 in full flight, shipping point releases roughly weekly while sessions, skills and the terminal UI are hardened.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Jan 25</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.4.40</span><span class="tl-name">&ldquo;The self-modifying version&rdquo;</span></div>
+      <div class="tl-desc">Default skills via /skills add, Python tool and lifecycle hooks, an integrated ! shell, session rewind and fork, and reasoning controls like model: opus?reasoning=1024.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Feb 22</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.5.0</span><span class="tl-name">Card packs</span></div>
+      <div class="tl-desc">fast-agent cards and /cards arrive with adding, updating and publishing from the CLI; the card-packs registry repo opens the same day.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Mar 16</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.6.0</span><span class="tl-name">llama.cpp</span></div>
+      <div class="tl-desc">Local model discovery, import and picker flows; reusable model overlays; Anthropic 1M context; a dedicated skills CLI.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">May 05</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.7.0</span><span class="tl-name">Batch, structured</span></div>
+      <div class="tl-desc">JSONL/CSV batch jobs with JSON Schema or Pydantic outputs, resumable runs and per-row errors; configuration renamed to fast-agent.yaml.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Jun 02</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.7.15</span><span class="tl-name">Skills over MCP</span></div>
+      <div class="tl-desc">The year&rsquo;s first MCP specification proposal implemented: SEP-2640, contributed by @olaservo.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Jun 28</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.8.0</span><span class="tl-name">Harness API and A2A</span></div>
+      <div class="tl-desc">A protocol-neutral Harness API for UI and protocol adapters, an A2A client and server runtime, MCP auth forwarding for Hugging Face Spaces.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Jul 04</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.9.0</span><span class="tl-name">Isolation</span></div>
+      <div class="tl-desc">Named execution environments &mdash; local, Docker, Hugging Face Sandbox or custom adapters &mdash; with environment-backed filesystems and skills discovery.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Aug 23</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.10.10</span><span class="tl-name">&ldquo;The Herd&rdquo;</span></div>
+      <div class="tl-desc">MCP 2026-07-28 spec support and comprehensive Herdr integration; a migration guide eases the jump to 0.10.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Oct 28</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.10.49</span><span class="tl-name">Programmatic Tool Calling</span></div>
+      <div class="tl-desc">Code Mode ships with the /tools tool-surface view; PTC call records enter ATIF exports. The benchmark era begins.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Nov 22</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.10.65</span><span class="tl-name">&ldquo;Llama First&rdquo;</span></div>
+      <div class="tl-desc">llama.cpp v1.0-class integration with fast-agent local, ModelDatabase matching, multimodal support, --model-url auto-configuration and vLLM discovery.</div>
+    </div>
+  </div>
+  <div class="tl-item">
+    <div class="tl-date">Dec 20</div>
+    <div class="tl-main">
+      <div class="tl-line1"><span class="tl-tag">v0.11.0</span><span class="tl-name">&ldquo;Live Herds&rdquo;</span></div>
+      <div class="tl-desc">The Live workbench becomes the default fullscreen experience; My Models finds running llama.cpp and vLLM servers; Herdr delegation needs no plugin; ATIF v2 recording and Vertex AI support land.</div>
+    </div>
+  </div>
+
+  <!-- 11 ─ The Herd -->
+  <div class="chapter-header">
+    <div class="section-tag">11 &mdash; Contributors, ecosystem, docs</div>
+    <h2>The Herd</h2>
+  </div>
+  <p class="body">
+    One hundred and nine contributors now appear on the repository, and 2026 turned &ldquo;first contribution&rdquo;
+    into a regular occurrence: release notes between late June and mid-December alone name thirty of them, from
+    @panDing19 and @BlueLi66&rsquo;s precise encoding and serialization fixes to @kurtisvg&rsquo;s input-box work and
+    status-bar polish. Regulars shipped entire protocol features: @olaservo implemented Skills over MCP (SEP-2640) and
+    the MCP Events client (SEP-3415), @iqdoctor contributed Codex auth handling, MCP startup diagnostics and the newest
+    Live refinements, and @jaeminbird, @Souptik96, @liangzhechen655 and @Reason07 filed a steady stream of high-impact
+    fixes across providers and runtimes.
+  </p>
+  <p class="body">
+    The ecosystem grew around the core: plugins gained composable slash commands, tab completers, tools and post-turn
+    hooks; <span class="mono-inline">usage-tracker</span> became the /stats, /cost and /performance dashboard over a
+    multi-machine SQLite ledger; <span class="mono-inline">session-finder</span> indexes and resumes past sessions across
+    repositories and worktrees. Editor integration via ACP reached Zed, JetBrains and Neovim users. The docs site became
+    data-driven in October &mdash; leaderboards and comparisons regenerate from the same traces anyone can download.
+  </p>
+  <ul class="list-plain">
+    <li><b>fast-agent-ai/skills</b> &mdash; the skills registry, created January 23</li>
+    <li><b>fast-agent-ai/card-packs</b> &mdash; the card pack registry behind /cards, created February 22</li>
+    <li><b>fast-agent.ai</b> &mdash; data-driven benchmarks with published traces, migration guides for 0.10 / 0.11, new guides for Herdr, PTC, ATIF and cache warming</li>
+    <li><b>Discord</b> &mdash; the community hub, where release notes thank first-time contributors by name</li>
+  </ul>
+
+  <!-- 12 ─ Looking ahead (always opens the closing page) -->
+  <div class="chapter-header" style="break-before: page; margin-top: 0">
+    <div class="section-tag">12 &mdash; What&rsquo;s next</div>
+    <h2>Looking ahead</h2>
+  </div>
+  <p class="body">
+    The roadmap is already visible in the changelog, and it points one way: <b>live-first, trace-first, local-first</b>.
+    The classic <span class="mono-inline">--tui</span> interface is scheduled for removal in 0.12.0; ATIF v2 becomes the
+    standard way to capture, audit and share agent runs; the MCP implementation keeps its in-year SEP cadence; and the
+    My Models loop keeps tightening around llama.cpp, vLLM and Vertex AI.
+  </p>
+  <ul class="list-plain">
+    <li><b>0.12.0</b> &mdash; the Live workbench becomes the one and only terminal experience</li>
+    <li><b>ATIF v2</b> &mdash; live event journals and validated trajectories as the default recording format</li>
+    <li><b>MCP spec cadence</b> &mdash; SEP-2640, SEP-2663 and SEP-3415 are live; the next proposals get the same treatment</li>
+    <li><b>Local models</b> &mdash; My Models discovery, overlays and --model-url auto-configuration keep maturing</li>
+  </ul>
+  <p class="body">
+    If 2026 proved anything, it is that fast-agent treats benchmarks as a contract: every harness decision published,
+    every trace downloadable, every claim re-runnable. 0.12.0 will be judged by the same standard &mdash; and the herd
+    is clearly ready for it.
+  </p>
+  <div class="term-mini">
+    <div><span class="p"></span>uv tool install -U fast-agent-mcp &amp;&amp; fast-agent -x</div>
+    <div class="cmt"># see you in 0.12</div>
+  </div>
+
+</div>
+
+<!-- ═══════════════ ENDING ═══════════════ -->
+<div class="ending">
+  <div class="end-frame"></div>
+  <div class="end-stamp">
+    <div class="b">No.1</div>
+    <div class="s">on the bench &middot;<br>see 0.12</div>
+  </div>
+  <div class="end-kicker">fast-agent &mdash; Executive Brief 2026</div>
+  <div class="end-title">Small models.<br>Big scores.<br>Published traces.</div>
+  <div class="end-bar"></div>
+  <div class="end-line">
+    89.47% on the Terminal-Bench 4.0 subset at $117.53 &middot; a winning<br>
+    TB 4.1 run for $18.32 &middot; a local 30B beating $3,683 vendor runs at $0 API spend.<br>
+    From v0.4.22 to v0.11.0 &mdash; 64 releases, 466 PRs, 109 contributors.
+  </div>
+  <div class="end-links">
+    <div><span class="lk">/</span>fast-agent.ai &mdash; docs, benchmarks and guides</div>
+    <div><span class="lk">/</span>fast-agent.ai/benchmarks &mdash; leaderboards with published traces</div>
+    <div><span class="lk">/</span>github.com/evalstate/fast-agent &mdash; the repository</div>
+    <div><span class="lk">/</span>github.com/fast-agent-ai &mdash; skills and card packs</div>
+    <div><span class="lk">/</span>discord.gg/xg5cJ7ndN6 &mdash; the community</div>
+  </div>
+  <div class="end-sources">
+    DATA &amp; METHOD &mdash; Compiled from public data retrieved December 24, 2026: GitHub for evalstate/fast-agent
+    (64 tagged releases, 466 merged PRs, 820 commits, 4,011 stars, 492 forks, 109 contributors) and the
+    fast-agent-ai organization; benchmark run data from the repository&rsquo;s docs/benchmark_data and
+    fast-agent.ai/benchmarks (Terminal-Bench 2.1 / 4.0 / 4.1-subset methodology); the README
+    &ldquo;Pareto-Optimal Performance with Published Traces&rdquo; claim; fast-agent.ai docs (Herdr, PTC, Cards,
+    ACP, A2A, MCP). AgentCard thesis quoted from &ldquo;AgentCard at the Summit&rdquo; (plan/
+    agentcard-standards-mini-article.md, added January 5, 2026; recovered from repo history). Six-hour TB 2.1
+    runs are experiments, not standard submissions. Independent community recap; not an official publication.
+  </div>
+  <div class="end-foot">
+    <span>&copy; 2025-2026 llmindset.co.uk</span>
+    <span>fast-agent is Apache-2.0</span>
+  </div>
+</div>
+
+</body>
+</html>
