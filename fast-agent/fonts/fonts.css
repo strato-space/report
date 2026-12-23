@@ -1,0 +1,11 @@
+/* fast-agent brand fonts — self-hosted for offline rendering.
+   Source: Google Fonts (OFL) — Fraunces, Figtree, DM Mono, Ultra. */
+@font-face { font-family: 'Fraunces'; src: url('Fraunces900.ttf') format('truetype'); font-weight: 900; font-style: normal; }
+@font-face { font-family: 'Fraunces'; src: url('Fraunces600.ttf') format('truetype'); font-weight: 600; font-style: normal; }
+@font-face { font-family: 'Figtree'; src: url('Figtree400.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'Figtree'; src: url('Figtree500.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Figtree'; src: url('Figtree700.ttf') format('truetype'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'Figtree'; src: url('Figtree800.ttf') format('truetype'); font-weight: 800; font-style: normal; }
+@font-face { font-family: 'DM Mono'; src: url('DMMono400.ttf') format('truetype'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'DM Mono'; src: url('DMMono500.ttf') format('truetype'); font-weight: 500; font-style: normal; }
+@font-face { font-family: 'Ultra'; src: url('Ultra400.ttf') format('truetype'); font-weight: 400; font-style: normal; }
