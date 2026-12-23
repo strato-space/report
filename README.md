@@ -8,22 +8,31 @@ An executive-brief style **Year in Review 2026** for the
 Terminal-Bench receipts, MCP protocol leadership, card packs, Programmatic Tool
 Calling, Herds & Herdr, ACP/A2A, the model catalog and the release story.
 
-## How to publish (two options)
+## Layout
 
-**Option A — one click, no Actions.** In the repository:
-`Settings → Pages → Build and deployment → Source: Deploy from a branch`,
-branch `main`, folder `/ (root)`. GitHub serves this repo's root directly —
-`index.html` is the landing page. To also serve the PDF, upload
-`fast-agent-year-in-review.pdf` once via the web UI (*Add file → Upload files*).
+All report artifacts live under [`fast-agent/`](./fast-agent):
 
-**Option B — full automation.** Add `.github/workflows/deploy-pages.yml`
-(YAML below / in the chat), set `Settings → Pages → Source: GitHub Actions`.
-Every push that touches `index.html` or `tools/` then re-renders the PDF
-headlessly (Chromium + Google Fonts, folio digits in DM Mono via
-`tools/stamp_pages.py`), compresses it and redeploys Pages with both files.
+- `index.html` — the report source (720×1020 px pages; self-hosted brand fonts
+  with a Google Fonts CDN fallback for when `fonts/` is absent)
+- `fast-agent-year-in-review.pdf` — the printed report (cover + 11 numbered
+  body pages + closing page; folios in DM Mono, cover and closing unnumbered)
+- `cover-preview.jpg` — page 1 rendered as a JPEG
+- `fonts/` — OFL brand fonts (Fraunces, Figtree, DM Mono, Ultra) + `fonts.css`
+- `tools/` — the print pipeline:
+  `fetch_fonts_ci.py` → `print_pdf.py` (Chromium) → `stamp_pages.py` (folios)
+- `fast-agent.ai Authoritative Articles & Blog Posts.docx` — source research
 
-Other reports in this repo: see the `*.md` files at the root and the
-`codex/` and `fast-agent/` directories.
+## Publishing
+
+`.github/workflows/deploy-pages.yml` builds and deploys automatically: every
+push touching `fast-agent/**` re-fetches the fonts as deterministic TTFs,
+re-renders the PDF headlessly (Chromium), stamps page numbers, compresses it
+with qpdf, renders the cover preview, commits the generated artifacts back to
+this repo, and redeploys GitHub Pages from `fast-agent/_site`. Manual runs:
+*Actions → Build and deploy the Year in Review → Run workflow*.
+
+Other reports in this repo: see the `*.md` files at the root and the `codex/`
+directory.
 
 *Independent community recap compiled from public data (GitHub, fast-agent.ai).
 Not an official fast-agent publication.*
