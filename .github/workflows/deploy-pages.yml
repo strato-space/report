@@ -63,13 +63,20 @@ jobs:
           pdf[0].get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False).save(base / "cover-preview.jpg")
           print(f"Verified {len(pdf)} pages; cover preview rendered")
 
-          site = base / "_site"
-          site.mkdir(exist_ok=True)
+          site_root = base / "_site"
+          site = site_root / "fast-agent"
+          site.mkdir(parents=True, exist_ok=True)
+          site_root.joinpath("index.html").write_text(
+              "<!doctype html><html lang='en'><meta charset='utf-8'>"
+              "<meta http-equiv='refresh' content='0; url=fast-agent/'>"
+              "<title>Opening fast-agent report</title>"
+              "<p><a href='fast-agent/'>Open the fast-agent report</a></p>"
+          )
           for name in ("index.html", "fast-agent-year-in-review.pdf", "cover-preview.jpg"):
               (site / name).write_bytes((base / name).read_bytes())
           import shutil
           shutil.copytree(base / "fonts", site / "fonts", dirs_exist_ok=True)
-          (site / ".nojekyll").touch()
+          (site_root / ".nojekyll").touch()
           PY
 
       - name: Commit generated report assets

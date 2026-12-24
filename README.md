@@ -1,7 +1,7 @@
 # strato-space / report
 
-**Live site:** https://strato-space.github.io/report/
-**PDF:** https://strato-space.github.io/report/fast-agent-year-in-review.pdf
+**Live site:** https://strato-space.github.io/report/fast-agent/
+**PDF:** https://strato-space.github.io/report/fast-agent/fast-agent-year-in-review.pdf
 
 An executive-brief style **Year in Review 2026** for the
 [fast-agent](https://github.com/evalstate/fast-agent) project (January–December 2026):
