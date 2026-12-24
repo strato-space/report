@@ -1,0 +1,102 @@
+name: Build and deploy the Year in Review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "fast-agent/**"
+      - ".github/workflows/deploy-pages.yml"
+      - "README.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fast-agent-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install build dependencies
+        run: python -m pip install --upgrade pypdf reportlab fonttools brotli playwright pymupdf
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Fetch brand fonts
+        working-directory: fast-agent
+        run: python tools/fetch_fonts_ci.py
+
+      - name: Print and number the PDF
+        working-directory: fast-agent
+        run: |
+          python tools/print_pdf.py
+          python tools/stamp_pages.py
+
+      - name: Render cover preview and assemble Pages site
+        run: |
+          python - <<'PY'
+          import fitz
+          from pathlib import Path
+
+          base = Path("fast-agent")
+          pdf = fitz.open(base / "fast-agent-year-in-review.pdf")
+          if len(pdf) < 3:
+              raise SystemExit(f"Expected a cover, body, and closing page; got {len(pdf)} pages")
+          pdf[0].get_pixmap(matrix=fitz.Matrix(1.5, 1.5), alpha=False).save(base / "cover-preview.jpg")
+          print(f"Verified {len(pdf)} pages; cover preview rendered")
+
+          site = base / "_site"
+          site.mkdir(exist_ok=True)
+          for name in ("index.html", "fast-agent-year-in-review.pdf", "cover-preview.jpg"):
+              (site / name).write_bytes((base / name).read_bytes())
+          import shutil
+          shutil.copytree(base / "fonts", site / "fonts", dirs_exist_ok=True)
+          (site / ".nojekyll").touch()
+          PY
+
+      - name: Commit generated report assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add fast-agent/fonts/*.ttf fast-agent/fast-agent-year-in-review.pdf fast-agent/cover-preview.jpg
+          if ! git diff --cached --quiet; then
+            git commit -m "Build fast-agent Year in Review assets"
+            git push
+          fi
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: fast-agent/_site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

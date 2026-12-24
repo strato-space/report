@@ -14,8 +14,8 @@ All report artifacts live under [`fast-agent/`](./fast-agent):
 
 - `index.html` — the report source (720×1020 px pages; self-hosted brand fonts
   with a Google Fonts CDN fallback for when `fonts/` is absent)
-- `fast-agent-year-in-review.pdf` — the printed report (cover + 11 numbered
-  body pages + closing page; folios in DM Mono, cover and closing unnumbered)
+- `fast-agent-year-in-review.pdf` — the printed report (folios in DM Mono;
+  cover and closing page unnumbered)
 - `cover-preview.jpg` — page 1 rendered as a JPEG
 - `fonts/` — OFL brand fonts (Fraunces, Figtree, DM Mono, Ultra) + `fonts.css`
 - `tools/` — the print pipeline:
@@ -26,9 +26,9 @@ All report artifacts live under [`fast-agent/`](./fast-agent):
 
 `.github/workflows/deploy-pages.yml` builds and deploys automatically: every
 push touching `fast-agent/**` re-fetches the fonts as deterministic TTFs,
-re-renders the PDF headlessly (Chromium), stamps page numbers, compresses it
-with qpdf, renders the cover preview, commits the generated artifacts back to
-this repo, and redeploys GitHub Pages from `fast-agent/_site`. Manual runs:
+re-renders the PDF headlessly (Chromium), stamps page numbers, renders the
+cover preview, commits the generated artifacts back to this repo, and
+redeploys GitHub Pages from `fast-agent/_site`. Manual runs:
 *Actions → Build and deploy the Year in Review → Run workflow*.
 
 Other reports in this repo: see the `*.md` files at the root and the `codex/`
