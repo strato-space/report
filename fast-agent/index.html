@@ -197,6 +197,18 @@ html, body {
   padding-top: 14px;
 }
 .chapter-header:first-child { margin-top: 0; }
+@media print {
+  /* Start each numbered chapter on a fresh page. The cover already ends
+     with a page break, so the first chapter needs no additional break. */
+  .main-content > .chapter-header:not(:first-child),
+  .main-content > .page-start {
+    break-before: page;
+    margin-top: 0;
+  }
+  .main-content .chip-row { margin-bottom: 3px; }
+  .main-content .chip { padding: 1px 8px 2px; }
+  .term-mini { break-inside: avoid; }
+}
 .section-tag {
   font-family: 'DM Mono', ui-monospace, monospace; font-weight: 500;
   font-size: 11px; letter-spacing: .16em;
@@ -578,7 +590,7 @@ p.body b { font-weight: 800; }
     denominator; comparator rows quote their published scores from the same views. Every fast-agent trial ships a
     downloadable ATIF trace, per-trial cost and atif-scan audit &mdash; fast-agent.ai/benchmarks.
   </p>
-  <div class="punch">
+  <div class="punch page-start">
     <div class="p-head"><span class="no">&#9679;</span>Top of the bench</div>
     <p>Kimi K3.1 Pro &mdash; an open-weights Moonshot model &mdash; driven by fast-agent cleared <b>89.47%</b> of the TB 4.0 subset
     for <b>$117.53</b>. The best published vendor-harness row sits at 64.85% for $4,718.65 (Claude Code + Opus 5.5 max):
@@ -954,7 +966,7 @@ p.body b { font-weight: 800; }
       <div class="tl-desc">A protocol-neutral Harness API for UI and protocol adapters, an A2A client and server runtime, MCP auth forwarding for Hugging Face Spaces.</div>
     </div>
   </div>
-  <div class="tl-item">
+  <div class="tl-item page-start">
     <div class="tl-date">Jul 04</div>
     <div class="tl-main">
       <div class="tl-line1"><span class="tl-tag">v0.9.0</span><span class="tl-name">Isolation</span></div>
@@ -1019,7 +1031,7 @@ p.body b { font-weight: 800; }
   </ul>
 
   <!-- 12 ─ Looking ahead gets a deliberate, complete closing body page -->
-  <div class="chapter-header" style="break-before: page; margin-top: 0">
+  <div class="chapter-header">
     <div class="section-tag">12 &mdash; What&rsquo;s next</div>
     <h2>Looking ahead</h2>
   </div>
