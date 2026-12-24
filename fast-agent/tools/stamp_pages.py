@@ -10,26 +10,22 @@ import os
 import pathlib
 
 from pypdf import PdfReader, PdfWriter
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.pdfgen import canvas
 
 BASE = pathlib.Path(os.environ.get("REPORT_BASE", pathlib.Path.cwd()))
 SRC = BASE / "fast-agent-year-in-review.pdf"
-FONT = BASE / "fonts" / "DMMono500.ttf"
-
 writer = PdfWriter(clone_from=str(SRC))
 n = len(writer.pages)
 W = float(writer.pages[0].mediabox.width)
 H = float(writer.pages[0].mediabox.height)
 
-pdfmetrics.registerFont(TTFont("DMMono500", str(FONT)))
-
 buf = io.BytesIO()
 c = canvas.Canvas(buf, pagesize=(W, H))
 for i in range(1, n + 1):
     if i != 1 and i != n:
-        c.setFont("DMMono500", 12)
+        # Courier is a built-in PDF font, so ASCII folios stay portable and
+        # don't depend on the brand font's ToUnicode map.
+        c.setFont("Courier", 12)
         c.setFillColorRGB(8 / 255, 44 / 255, 52 / 255)
         c.drawCentredString(W / 2, 24, str(i - 1))
     c.showPage()

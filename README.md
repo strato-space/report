@@ -14,7 +14,7 @@ All report artifacts live under [`fast-agent/`](./fast-agent):
 
 - `index.html` — the report source (720×1020 px pages; self-hosted brand fonts
   with a Google Fonts CDN fallback for when `fonts/` is absent)
-- `fast-agent-year-in-review.pdf` — the printed report (folios in DM Mono;
+- `fast-agent-year-in-review.pdf` — the printed report (monospaced folios;
   cover and closing page unnumbered)
 - `cover-preview.jpg` — page 1 rendered as a JPEG
 - `fonts/` — OFL brand fonts (Fraunces, Figtree, DM Mono, Ultra) + `fonts.css`
