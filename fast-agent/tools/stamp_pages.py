@@ -18,10 +18,10 @@ BASE = pathlib.Path(os.environ.get("REPORT_BASE", pathlib.Path.cwd()))
 SRC = BASE / "fast-agent-year-in-review.pdf"
 FONT = BASE / "fonts" / "DMMono500.ttf"
 
-reader = PdfReader(str(SRC))
-n = len(reader.pages)
-W = float(reader.pages[0].mediabox.width)
-H = float(reader.pages[0].mediabox.height)
+writer = PdfWriter(clone_from=str(SRC))
+n = len(writer.pages)
+W = float(writer.pages[0].mediabox.width)
+H = float(writer.pages[0].mediabox.height)
 
 pdfmetrics.registerFont(TTFont("DMMono500", str(FONT)))
 
@@ -37,11 +37,9 @@ c.save()
 buf.seek(0)
 
 overlay = PdfReader(buf)
-writer = PdfWriter()
-for i, page in enumerate(reader.pages):
+for i, page in enumerate(writer.pages):
     if i != 0 and i != n - 1:
         page.merge_page(overlay.pages[i])
-    writer.add_page(page)
 
 writer.add_metadata({
     "/Title": "fast-agent — Year in Review 2026",
