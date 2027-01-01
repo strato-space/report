@@ -54,7 +54,7 @@ GitHub write access is already connected (GitHub MCP tools, account `iqdoctor`).
 
 ## 4. oh-my-codex brief — extracted accents (verified 2027-01-01)
 
-**What it is:** a workflow / orchestration layer on top of OpenAI Codex CLI. Marketing tagline (site): **"Your codex is not alone."** README explainer line: *"Start Codex stronger, then let OMX add better prompts, workflows, and runtime help when the work grows."*
+**What it is:** a workflow / orchestration layer on top of OpenAI Codex CLI. Full site tagline: **"Your codex is not alone. Add hooks, agent teams, HUDs, and so much more."** Site subtitle: *"Multi-agent orchestration layer for OpenAI Codex CLI"*. README explainer line: *"Start Codex stronger, then let OMX add better prompts, workflows, and runtime help when the work grows."* Positioning: OMX does NOT replace Codex — Codex stays the execution engine, OMX adds roles, skills, state and runtime.
 
 **Verified from the repo** (`omx-capabilities.lock.json`):
 - **32 prompts** — analyst, api-reviewer, architect, build-fixer, code-reviewer, code-simplifier, critic, debugger, dependency-expert, designer, executor, explore, explore-harness, git-master, information-architect, performance-reviewer, planner, product-analyst, product-manager, qa-tester, quality-reviewer, quality-strategist, researcher, security-reviewer, style-reviewer, team-executor, team-orchestrator, test-engineer, ux-researcher, verifier, vision, writer.
@@ -62,7 +62,10 @@ GitHub write access is already connected (GitHub MCP tools, account `iqdoctor`).
 - **Canonical workflow commands:** `$plan`, `$ultragoal`, `$team`, `$code-review`, `$ultraqa` — "each independently, no fixed chain".
 - **Staged pipeline (README):** `$deep-interview` (Socratic ambiguity clearance, resumable) → `$ralplan` (architecture + consensus) → `$ultragoal` (durable multi-goal execution, `.omx/ultragoal` ledger checkpoints) → `$team` (parallel lanes).
 - **Team Mode:** `omx team <count>:<role> "task"`, `omx team status / resume / shutdown`; worktree-first parallel execution, tmux window discipline (leader's window, refuses foreign panes), `.omx/state/team/<team-id>/preflight-context.json` for resume after compaction.
-- **Launch control (README):** `--direct`, `--tmux`, `--detached-tmux`, `--auto` (+ `OMX_LAUNCH_POLICY`; CLI flags win over env).
+- **Launch control (README):** `--direct`, `--tmux`, `--detached-tmux`, `--auto` (+ `OMX_LAUNCH_POLICY`; CLI flags win over env). Reasoning-effort modes `--high` / `--xhigh`; `madmax` is shorthand for Codex `--dangerously-bypass-approvals-and-sandbox`; `--worktree` for isolated dev environments.
+- **Durable state model:** `.omx/` stores plans, logs, memory and mode tracking; standing directives in `.omx/project-memory.json`; project guidance via scoped `AGENTS.md`; `OMX_ROOT` isolation enables concurrent conversations with different state roots.
+- **Research workflows:** `$best-practice-research` and `$autoresearch` with explicit research boundaries.
+- **Platform & plugin system:** Team execution via tmux on macOS/Linux (psmux on Windows); plugin marketplace metadata in `.agents/plugins/marketplace.json`; setup supports project and user scopes.
 - **Install:** `npm install -g oh-my-codex` (requires `@openai/codex`).
 - **Integrations:** Discord, Telegram, OpenClaw, Hermes, Grokbot, gajae-way.
 - **Site-only marketing numbers** (32 prompts / 25 skills / 6 MCP servers / `--yolo --high --xhigh --madmax`): 32 and 6 verify; the rest is in the discrepancy log below.
@@ -96,6 +99,7 @@ GitHub write access is already connected (GitHub MCP tools, account `iqdoctor`).
 - **Contrast discipline:** the fast-agent tokens carry accessibility notes (body text ≥ 4.5:1, "don't go lighter" comments) — keep the same discipline; a sales doc that fails contrast is a rejected doc.
 - **Fonts stay the series identity** (Fraunces / Figtree / DM Mono / Ultra) unless the site's own font stack is clearly load-bearing; TTFs are already local (§0) and the Google-Fonts CDN fallback pattern from the fast-agent `index.html` works as-is.
 - Keep the fast-agent page machinery: one `<section class="page">` per page, 720 × 1020 px, self-hosted `fonts/fonts.css`.
+- **Site page-rhythm blueprint** (reuse as the report's rhythm): nav → hero (tagline + key metrics: 32 prompts / 25 skills / 6 MCP servers) → recommended workflow → latest release → detailed features → install → agent tiers by domain → skills table → integrations → footer. Mirror that arc in the report: hook page with big metrics, then one feature per page, closing with install CTA. The site uses emoji accents (🚀 ⚡ 🎯 🤝 🔌) — decide early whether the print edition inherits them (fast-agent edition kept the print clean) or translates them into Ultra-style campaign bursts.
 
 ## 6. Production steps (in order)
 
