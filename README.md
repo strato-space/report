@@ -32,7 +32,9 @@ redeploys GitHub Pages from `fast-agent/_site`. Manual runs:
 *Actions → Build and deploy the Year in Review → Run workflow*.
 
 Other reports in this repo: see the `*.md` files at the root and the `codex/`
-directory.
+directory. Next in the series: the **oh-my-codex Year in Review** — the
+production handoff (format rules, extracted accents, page map) lives in
+[`oh-my-codex/HANDOFF.md`](./oh-my-codex/HANDOFF.md).
 
 *Independent community recap compiled from public data (GitHub, fast-agent.ai).
 Not an official fast-agent publication.*
